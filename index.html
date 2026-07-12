@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhijith P · Cybersecurity Professional</title>
+  <meta name="description" content="Cybersecurity professional based in Bengaluru. SOC Analyst, Blue Team Practitioner, Aspiring Red Teamer." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #080a0c;
+      color: #e2e8f0;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      position: sticky;
+      top: 0;
+      background: rgba(8,10,12,0.96);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid #151a1f;
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+    .nav-logo .teal { color: #2dd4bf; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-link {
+      color: #9ca3af;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: all .2s;
+      border: none;
+      background: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-link:hover { color: #e2e8f0; background: #151a1f; }
+    .nav-link.active { color: #2dd4bf; }
+    .nav-resume {
+      background: #2dd4bf;
+      color: #080a0c;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .2s;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-resume:hover { background: #14b8a6; }
+    .nav-resume.active-page {
+      background: #14b8a6;
+      outline: 2px solid #2dd4bf;
+      outline-offset: 2px;
+    }
+
+    /* ── PAGE SYSTEM ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero { text-align: center; padding: 90px 40px 64px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #2dd4bf;
+      background: rgba(45,212,191,0.08);
+      border: 1px solid rgba(45,212,191,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .hero-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.5; transform:scale(.8); }
+    }
+    .hero-name {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -3px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+    }
+    .hero-name em { font-style: normal; color: #2dd4bf; }
+    .hero-tagline {
+      font-size: 15px;
+      color: #64748b;
+      font-weight: 400;
+      margin-bottom: 16px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    .hero-roles {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+    .hero-role {
+      font-size: 14px;
+      color: #94a3b8;
+      padding: 0 14px;
+      border-right: 1px solid #1e2530;
+    }
+    .hero-role:last-child { border-right: none; }
+
+    /* ── TICKER ── */
+    .ticker-outer {
+      overflow: hidden;
+      width: 100%;
+      margin-bottom: 52px;
+      position: relative;
+    }
+    .ticker-outer::before,
+    .ticker-outer::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 100px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .ticker-outer::before { left: 0; background: linear-gradient(to right, #080a0c, transparent); }
+    .ticker-outer::after  { right: 0; background: linear-gradient(to left,  #080a0c, transparent); }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: slide 35s linear infinite;
+    }
+    @keyframes slide {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .tick {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #4b5563;
+      padding: 0 32px;
+      white-space: nowrap;
+      border-right: 1px solid #151a1f;
+    }
+    .tick i { font-size: 18px; color: #2dd4bf; opacity: .7; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-solid { background: #2dd4bf; color: #080a0c; }
+    .btn-solid:hover { background: #14b8a6; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: #94a3b8; border: 1px solid #1e2530; }
+    .btn-ghost:hover { border-color: #374151; color: #e2e8f0; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; }
+
+    /* ── SCROLL CUE ── */
+    .scroll-cue {
+      text-align: center;
+      padding: 28px 0 0;
+      color: #6b7280;
+      font-size: 11px;
+      letter-spacing: .15em;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .scroll-cue i {
+      display: block;
+      margin: 8px auto 0;
+      font-size: 20px;
+      color: #2dd4bf;
+      animation: bounce .9s ease-in-out infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(6px); }
+    }
+
+    /* ── DIVIDER ── */
+    .div { height: 1px; background: #0f1318; max-width: 1080px; margin: 0 auto; }
+
+    /* ── SECTIONS ── */
+    .sec { padding: 72px 48px; max-width: 1080px; margin: 0 auto; }
+    .sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #2dd4bf;
+      letter-spacing: .15em;
+      margin-bottom: 10px;
+    }
+    .sec-title { font-size: 38px; font-weight: 800; letter-spacing: -1px; color: #f8fafc; margin-bottom: 8px; }
+    .sec-title em { font-style: normal; color: #2dd4bf; }
+    .sec-desc { color: #64748b; font-size: 14px; line-height: 1.7; max-width: 520px; }
+    .sec-head { margin-bottom: 44px; }
+
+    /* ── EXPERTISE CARDS ── */
+    .exp-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .exp-card {
+      background: #0d1014;
+      border: 1px solid #151a1f;
+      border-radius: 14px;
+      padding: 26px;
+      transition: border-color .25s, background .25s;
+    }
+    .exp-card:hover { border-color: #2dd4bf22; background: #0f1318; }
+    .exp-card.hi { border-color: #2dd4bf44; background: #0d1117; }
+    .exp-icon-wrap {
+      width: 40px; height: 40px;
+      border-radius: 9px;
+      background: #0a1512;
+      border: 1px solid #1a2e2b;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .exp-icon-wrap i { font-size: 20px; color: #2dd4bf; }
+    .exp-name { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
+    .exp-body { font-size: 13px; color: #64748b; line-height: 1.75; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #151a1f;
+      color: #94a3b8;
+      border: 1px solid #1e2530;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── EDUCATION ── */
+    .edu {
+      background: #0d1014;
+      border: 1px solid #151a1f;
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-top: 12px;
+    }
+    .edu-ico {
+      width: 42px; height: 42px;
+      border-radius: 9px;
+      background: #0a1512;
+      border: 1px solid #1a2e2b;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .edu-ico i { font-size: 20px; color: #2dd4bf; }
+    .edu-title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 3px; }
+    .edu-inst  { color: #2dd4bf; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+    .edu-year  { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4b5563; margin-bottom: 8px; }
+    .edu-body  { font-size: 13px; color: #64748b; line-height: 1.75; }
+
+    /* ── PROJECTS ── */
+    .proj-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .proj {
+      background: #0d1014;
+      border: 1px solid #151a1f;
+      border-radius: 14px;
+      padding: 26px;
+      transition: border-color .25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .proj:hover { border-color: #2dd4bf33; }
+    .proj.top {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: start;
+    }
+    .proj-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #2dd4bf;
+      letter-spacing: .1em;
+      margin-bottom: 10px;
+    }
+    .proj-name { font-size: 17px; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; }
+    .proj-name.teal { color: #2dd4bf; }
+    .proj-text { font-size: 13px; color: #64748b; line-height: 1.75; margin-bottom: 16px; flex: 1; }
+    .proj-footer { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .proj-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .pb-solid { background: #2dd4bf; color: #080a0c; }
+    .pb-solid:hover { background: #14b8a6; }
+    .pb-outline { background: transparent; color: #94a3b8; border: 1px solid #1e2530; }
+    .pb-outline:hover { border-color: #374151; color: #e2e8f0; }
+    .proj-stat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #2dd4bf;
+      background: rgba(45,212,191,.07);
+      border: 1px solid rgba(45,212,191,.15);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── CONNECT ── */
+    .connect { text-align: center; padding: 80px 48px 60px; }
+    .connect-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #2dd4bf;
+      letter-spacing: .15em;
+      margin-bottom: 14px;
+    }
+    .connect-title { font-size: 44px; font-weight: 900; letter-spacing: -2px; color: #f8fafc; margin-bottom: 14px; }
+    .connect-title em { font-style: normal; color: #2dd4bf; }
+    .connect-sub { color: #64748b; font-size: 14px; line-height: 1.8; max-width: 420px; margin: 0 auto 36px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; }
+    .soc-row { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; }
+    .soc { font-size: 22px; color: #374151; text-decoration: none; transition: color .2s; }
+    .soc:hover { color: #2dd4bf; }
+    .footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+      padding-bottom: 32px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── RESUME PAGE ── */
+    .resume-page { padding: 60px 48px; max-width: 900px; margin: 0 auto; }
+    .resume-heading { font-size: 42px; font-weight: 900; letter-spacing: -2px; color: #f8fafc; margin-bottom: 6px; }
+    .resume-heading em { font-style: normal; color: #2dd4bf; }
+    .resume-sub { color: #64748b; font-size: 14px; margin-bottom: 40px; }
+    .resume-card { background: #0d1014; border: 1px solid #151a1f; border-radius: 16px; padding: 36px 40px; }
+    .resume-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+    .resume-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2dd4bf;
+      letter-spacing: .08em;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #151a1f;
+      text-transform: uppercase;
+    }
+    .resume-summary { font-size: 14px; color: #94a3b8; line-height: 1.8; }
+    .resume-edu-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .resume-edu-name { font-size: 15px; font-weight: 700; color: #f1f5f9; }
+    .resume-edu-year { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4b5563; }
+    .resume-edu-inst { font-size: 13px; color: #64748b; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin-top: 4px; }
+    .skill-group-name { font-size: 13px; font-weight: 700; color: #f1f5f9; margin-bottom: 5px; }
+    .skill-list { font-size: 13px; color: #64748b; line-height: 1.7; }
+    .resume-connect { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+    .rc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+      font-family: 'Inter', sans-serif;
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #1e2530;
+    }
+    .rc-btn:hover { border-color: #374151; color: #e2e8f0; }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #2dd4bf;
+      color: #080a0c;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .dl-btn:hover { background: #14b8a6; }
+    .exp-entry { margin-bottom: 20px; }
+    .exp-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+    .exp-title { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+    .exp-date  { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4b5563; }
+    .exp-org   { font-size: 13px; color: #2dd4bf; margin-bottom: 5px; font-weight: 500; }
+    .exp-desc  { font-size: 13px; color: #64748b; line-height: 1.7; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .nav { padding: 14px 20px; }
+      .nav-right { gap: 4px; }
+      .nav-link { padding: 6px 8px; font-size: 12px; }
+      .hero-name { font-size: 42px; letter-spacing: -2px; }
+      .sec { padding: 48px 20px; }
+      .exp-layout, .proj-wrap, .skills-grid { grid-template-columns: 1fr; }
+      .proj.top { grid-template-columns: 1fr; }
+      .resume-page { padding: 40px 20px; }
+      .resume-card { padding: 24px 20px; }
+      .hero-roles { flex-direction: column; align-items: center; gap: 8px; }
+      .hero-role { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <div class="nav-logo">&lt;<span class="teal">ap</span>/&gt;</div>
+  <div class="nav-right">
+    <button class="nav-link active" id="nav-home"    onclick="showPage('home')">Home</button>
+    <button class="nav-link"        onclick="scrollToSection('exp')">Expertise</button>
+    <button class="nav-link"        onclick="scrollToSection('proj')">Projects</button>
+    <button class="nav-link"        onclick="scrollToSection('contact')">Contact</button>
+    <button class="nav-resume" id="nav-resume" onclick="showPage('resume')">Resume ↗</button>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════ HOME PAGE ══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-eyebrow"><div class="hero-dot"></div> Open to SOC Analyst roles · Bengaluru</div>
+    <h1 class="hero-name">Abhijith <em>P</em></h1>
+    <p class="hero-tagline">From Mechanical Engineering to Cybersecurity — self-taught, home-lab built, and actively hunting for my first SOC role.</p>
+    <div class="hero-roles">
+      <span class="hero-role">SOC Analyst</span>
+      <span class="hero-role">Aspiring Red Teamer</span>
+      <span class="hero-role">Blue Team Practitioner</span>
+      <span class="hero-role">Continuous Learner</span>
+    </div>
+
+    <!-- SKILLS TICKER -->
+    <div class="ticker-outer">
+      <div class="ticker-track">
+        <div class="tick"><i class="ti ti-shield-lock"></i>Wazuh SIEM</div>
+        <div class="tick"><i class="ti ti-bug"></i>Burp Suite</div>
+        <div class="tick"><i class="ti ti-terminal-2"></i>Kali Linux</div>
+        <div class="tick"><i class="ti ti-brand-python"></i>Python</div>
+        <div class="tick"><i class="ti ti-radar"></i>Suricata IDS/IPS</div>
+        <div class="tick"><i class="ti ti-database"></i>Splunk</div>
+        <div class="tick"><i class="ti ti-topology-star"></i>MITRE ATT&amp;CK</div>
+        <div class="tick"><i class="ti ti-network"></i>Nmap</div>
+        <div class="tick"><i class="ti ti-lock"></i>OWASP Top 10</div>
+        <div class="tick"><i class="ti ti-flame"></i>Firebase</div>
+        <div class="tick"><i class="ti ti-sword"></i>Metasploit</div>
+        <div class="tick"><i class="ti ti-eye"></i>Wireshark</div>
+        <div class="tick"><i class="ti ti-shield-check"></i>Cyber Kill Chain</div>
+        <!-- duplicate for seamless loop -->
+        <div class="tick"><i class="ti ti-shield-lock"></i>Wazuh SIEM</div>
+        <div class="tick"><i class="ti ti-bug"></i>Burp Suite</div>
+        <div class="tick"><i class="ti ti-terminal-2"></i>Kali Linux</div>
+        <div class="tick"><i class="ti ti-brand-python"></i>Python</div>
+        <div class="tick"><i class="ti ti-radar"></i>Suricata IDS/IPS</div>
+        <div class="tick"><i class="ti ti-database"></i>Splunk</div>
+        <div class="tick"><i class="ti ti-topology-star"></i>MITRE ATT&amp;CK</div>
+        <div class="tick"><i class="ti ti-network"></i>Nmap</div>
+        <div class="tick"><i class="ti ti-lock"></i>OWASP Top 10</div>
+        <div class="tick"><i class="ti ti-flame"></i>Firebase</div>
+        <div class="tick"><i class="ti ti-sword"></i>Metasploit</div>
+        <div class="tick"><i class="ti ti-eye"></i>Wireshark</div>
+        <div class="tick"><i class="ti ti-shield-check"></i>Cyber Kill Chain</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <!-- ✏️ EDIT: Replace YOUR@EMAIL.COM with your actual email address -->
+      <a class="btn btn-ghost" href="mailto:abhijajithu@gmail.com"><i class="ti ti-mail"></i> Contact Me</a>
+      <a class="btn btn-solid" href="https://github.com/Abhijithkris0101" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
+    </div>
+  </section>
+
+  <div class="scroll-cue">SCROLL TO EXPLORE<i class="ti ti-chevron-down"></i></div>
+
+  <div class="div" style="margin-top:40px;"></div>
+
+  <!-- EXPERTISE -->
+  <section class="sec" id="exp">
+    <div class="sec-head">
+      <p class="sec-label">WHAT I DO</p>
+      <h2 class="sec-title">Technical <em>Expertise</em></h2>
+      <p class="sec-desc">Skills built hands-on — through a self-built SOC lab, two internships, and continuous PortSwigger grind.</p>
+    </div>
+    <div class="exp-layout">
+      <div class="exp-card hi">
+        <div class="exp-icon-wrap"><i class="ti ti-shield"></i></div>
+        <div class="exp-name">Blue Team / SOC</div>
+        <p class="exp-body">Built a full SOC home lab from scratch — Wazuh SIEM + Suricata IDS/IPS in inline NFQUEUE mode, custom detection rules, MITRE ATT&amp;CK tagging, active response, and Postfix email alerting.</p>
+        <div class="chips">
+          <span class="chip">Wazuh</span>
+          <span class="chip">Suricata</span>
+          <span class="chip">Splunk</span>
+          <span class="chip">Log Analysis</span>
+          <span class="chip">Incident Response</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon-wrap"><i class="ti ti-bug"></i></div>
+        <div class="exp-name">Web Security</div>
+        <p class="exp-body">Progressing through PortSwigger Web Security Academy — authentication vulnerabilities, HTTP request smuggling, and SSO attacks. Learning offensive techniques to think like an attacker.</p>
+        <div class="chips">
+          <span class="chip">Burp Suite</span>
+          <span class="chip">OWASP Top 10</span>
+          <span class="chip">HTTP Smuggling</span>
+          <span class="chip">Auth Vulns</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon-wrap"><i class="ti ti-terminal-2"></i></div>
+        <div class="exp-name">Security Tooling</div>
+        <p class="exp-body">Built Python security tools for real internships — packet analyzer, keylogger, XOR image encryption, and password checker. All documented and portfolio-ready on GitHub.</p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Network Sniffing</span>
+          <span class="chip">Packet Analysis</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon-wrap"><i class="ti ti-device-laptop"></i></div>
+        <div class="exp-name">Web Development</div>
+        <p class="exp-body">Building security-aware web apps with Firebase backends and GitHub Pages deployments. Currently developing an Ambulance Alert System with OTP auth and Maps integration.</p>
+        <div class="chips">
+          <span class="chip">HTML/CSS/JS</span>
+          <span class="chip">Firebase</span>
+          <span class="chip">Flask</span>
+          <span class="chip">GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+    <div class="edu">
+      <div class="edu-ico"><i class="ti ti-school"></i></div>
+      <div>
+        <div class="edu-title">Bachelor of Engineering · Mechanical</div>
+        <div class="edu-inst">Atria Institute of Technology, Bengaluru</div>
+        <div class="edu-year">2020 – 2024</div>
+        <p class="edu-body">The engineering mindset — understanding how systems fail, diagnosing root causes, building from first principles — is something I carry directly into cybersecurity every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- PROJECTS -->
+  <section class="sec" id="proj">
+    <div class="sec-head">
+      <p class="sec-label">WHAT I'VE BUILT</p>
+      <h2 class="sec-title">Featured <em>Projects</em></h2>
+      <p class="sec-desc">Real tools. Real deployments. No toy examples.</p>
+    </div>
+    <div class="proj-wrap">
+
+      <div class="proj top">
+        <div style="display:flex;flex-direction:column;">
+          <div class="proj-badge">FEATURED · LIVE</div>
+          <div class="proj-name teal">AI Email &amp; URL Threat Analyzer</div>
+          <p class="proj-text">Gemini-powered threat detection tool that analyzes emails and URLs for phishing indicators, malware patterns, and suspicious behavior in real-time. Deployed on GitHub Pages.</p>
+          <div class="chips" style="margin-bottom:16px;">
+            <span class="chip">Gemini API</span>
+            <span class="chip">HTML/JS</span>
+            <span class="chip">GitHub Pages</span>
+          </div>
+          <div class="proj-footer">
+            <a class="proj-btn pb-solid" href="https://abhijithkris0101.github.io/Threat-Analyzer" target="_blank"><i class="ti ti-external-link"></i> Live Demo</a>
+            <a class="proj-btn pb-outline" href="https://github.com/Abhijithkris0101" target="_blank"><i class="ti ti-brand-github"></i> Code</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0;">
+          <span class="proj-stat">Live &amp; deployed</span>
+          <span class="proj-stat">AI-powered</span>
+          <span class="proj-stat">CodeAlpha internship</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-badge">IN PROGRESS</div>
+        <div class="proj-name">Ambulance Alert System</div>
+        <p class="proj-text">Real-time emergency alert app with OTP authentication, PWA support, and Google Maps integration. Actively being developed and hardened.</p>
+        <div class="chips" style="margin-bottom:16px;">
+          <span class="chip">HTML/JS</span>
+          <span class="chip">Firebase</span>
+          <span class="chip">Google Maps API</span>
+        </div>
+        <div class="proj-footer">
+          <a class="proj-btn pb-outline" href="https://github.com/Abhijithkris0101/Ambulance-Alert-System" target="_blank"><i class="ti ti-brand-github"></i> Code</a>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-badge">HOME LAB</div>
+        <div class="proj-name">SOC Detection Lab</div>
+        <p class="proj-text">Wazuh SIEM + Suricata IDS/IPS + Kali Linux attacker node. Custom rules with MITRE tagging, active response via firewall-drop, and Postfix email alerting — fully self-built.</p>
+        <div class="chips" style="margin-bottom:16px;">
+          <span class="chip">Wazuh</span>
+          <span class="chip">Suricata</span>
+          <span class="chip">Kali Linux</span>
+          <span class="chip">VirtualBox</span>
+        </div>
+        <div class="proj-footer">
+          <a class="proj-btn pb-outline" href="https://github.com/Abhijithkris0101" target="_blank"><i class="ti ti-brand-github"></i> Code</a>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-badge">PRODIGY INTERNSHIP</div>
+        <div class="proj-name">Python Security Toolkit</div>
+        <p class="proj-text">5-tool suite built for internship: Caesar cipher, XOR image encryption, password complexity checker, keylogger, and network packet analyzer. All on GitHub.</p>
+        <div class="chips" style="margin-bottom:16px;">
+          <span class="chip">Python</span>
+          <span class="chip">Network Analysis</span>
+          <span class="chip">Cryptography</span>
+        </div>
+        <div class="proj-footer">
+          <a class="proj-btn pb-outline" href="https://github.com/Abhijithkris0101" target="_blank"><i class="ti ti-brand-github"></i> Code</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- CONTACT -->
+  <section class="connect" id="contact">
+    <p class="connect-tag">GET IN TOUCH</p>
+    <h2 class="connect-title">Let's <em>Connect</em></h2>
+    <p class="connect-sub">Looking for SOC Analyst opportunities in Bengaluru. Always open to mentorship and learning from people in the field.</p>
+    <div class="cta-row">
+      <!-- ✏️ EDIT: Replace YOUR@EMAIL.COM with your actual email address -->
+      <a class="btn btn-solid" href="mailto:abhijajithu@gmail.com"><i class="ti ti-mail"></i> Email Me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/abhijith-p-61473b1aa" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+    </div>
+    <div class="soc-row">
+      <a class="soc" href="https://github.com/Abhijithkris0101" target="_blank"><i class="ti ti-brand-github"></i></a>
+      <a class="soc" href="https://linkedin.com/in/abhijith-p-61473b1aa" target="_blank"><i class="ti ti-brand-linkedin"></i></a>
+      <a class="soc" href="https://abhijithkris0101.github.io/Threat-Analyzer" target="_blank"><i class="ti ti-shield-check"></i></a>
+    </div>
+    <p class="footer">© 2025 Abhijith P</p>
+  </section>
+
+</div><!-- end home page -->
+
+
+<!-- ══════════════════════════════ RESUME PAGE ══════════════════════════════ -->
+<div class="page" id="page-resume">
+  <div class="resume-page">
+    <h1 class="resume-heading">My <em>Resume</em></h1>
+    <p class="resume-sub">Download or view my complete professional profile</p>
+
+    <div class="resume-card">
+      <div class="resume-card-top">
+        <div style="font-size:20px;font-weight:800;color:#f1f5f9;">Summary</div>
+        <!-- ✏️ EDIT: Replace RESUME_PDF_URL with your actual PDF link, e.g. https://abhijithkris0101.github.io/resume.pdf -->
+        <a class="dl-btn" href="https://github.com/Abhijithkris0101/abhijith.github.io/blob/main/resume.pdf" target="_blank"><i class="ti ti-download"></i> Download PDF</a>
+      </div>
+      <p class="resume-summary">
+        Cybersecurity professional with a Mechanical Engineering background, self-transitioned into security through hands-on home lab building, two internships, and continuous self-study. Experienced in SOC operations, SIEM deployment (Wazuh), IDS/IPS configuration (Suricata), and web application security. Pursuing SOC Analyst roles with a long-term goal of red teaming.
+      </p>
+
+      <div class="resume-section-title">Experience</div>
+      <div class="exp-entry">
+        <div class="exp-row">
+          <div class="exp-title">Cybersecurity Intern</div>
+          <div class="exp-date">2025</div>
+        </div>
+        <div class="exp-org">CodeAlpha · Remote</div>
+        <p class="exp-desc">Built a Network Sniffer (raw sockets), Phishing Awareness Training deck, Secure Code Review report (5 confirmed vulnerabilities patched), AI-powered Threat Analyzer deployed on GitHub Pages, and a Network IDS using Suricata.</p>
+      </div>
+      <div class="exp-entry">
+        <div class="exp-row">
+          <div class="exp-title">Cybersecurity Intern</div>
+          <div class="exp-date">2025</div>
+        </div>
+        <div class="exp-org">Prodigy InfoTech · Remote</div>
+        <p class="exp-desc">Delivered 5 Python security tools: Caesar cipher, XOR image encryption, password complexity checker, keylogger, and network packet analyzer. All documented and deployed on GitHub.</p>
+      </div>
+
+      <div class="resume-section-title">Education</div>
+      <div class="resume-edu-row">
+        <div class="resume-edu-name">Bachelor of Engineering · Mechanical</div>
+        <div class="resume-edu-year">2020 – 2024</div>
+      </div>
+      <div class="resume-edu-inst" style="margin-bottom:4px;">Atria Institute of Technology, Bengaluru</div>
+
+      <div class="resume-section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <div>
+          <div class="skill-group-name">Blue Team / SOC</div>
+          <div class="skill-list">Wazuh SIEM, Suricata IDS/IPS, Splunk, Log Analysis, Incident Response, MITRE ATT&amp;CK, Cyber Kill Chain</div>
+        </div>
+        <div>
+          <div class="skill-group-name">Offensive / Web Security</div>
+          <div class="skill-list">Burp Suite, Nmap, Metasploit, OWASP Top 10, Authentication Vulnerabilities, HTTP Request Smuggling</div>
+        </div>
+        <div>
+          <div class="skill-group-name">Tools &amp; Platforms</div>
+          <div class="skill-list">Python, Flask, HTML/CSS/JS, Firebase, Wireshark, VirtualBox, Linux (Ubuntu · Kali), GitHub Pages</div>
+        </div>
+        <div>
+          <div class="skill-group-name">Currently Pursuing</div>
+          <div class="skill-list">Security+ (SY0-701) · OSCP (long-term) · PortSwigger Web Security Academy · Palo Alto Beacon · Splunk STEP</div>
+        </div>
+      </div>
+
+      <div class="resume-section-title">Connect</div>
+      <div class="resume-connect">
+        <!-- ✏️ EDIT: Replace YOUR@EMAIL.COM with your actual email address -->
+        <a class="rc-btn" href="mailto:abhijajithu@gmail.com"><i class="ti ti-mail"></i> Email</a>
+        <a class="rc-btn" href="https://github.com/Abhijithkris0101" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
+        <a class="rc-btn" href="https://linkedin.com/in/abhijith-p-61473b1aa" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      </div>
+    </div>
+
+    <p class="footer" style="margin-top:40px;">© 2025 Abhijith P</p>
+  </div>
+</div><!-- end resume page -->
+
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('nav-resume').classList.remove('active-page');
+    if (page === 'home')   document.getElementById('nav-home').classList.add('active');
+    if (page === 'resume') document.getElementById('nav-resume').classList.add('active-page');
+  }
+
+  function scrollToSection(id) {
+    if (!document.getElementById('page-home').classList.contains('active')) {
+      showPage('home');
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 120);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>
